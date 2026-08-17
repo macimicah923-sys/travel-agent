@@ -1,0 +1,47 @@
+[project]
+name = "travel-agent"
+version = "0.1.0"
+description = "AI-powered travel planning platform with agents and MCP tools"
+readme = "README.md"
+authors = [
+    { name = "AAA", email = "16400178+quanweijing@user.noreply.gitee.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "alembic>=1.19.1",
+    "fastapi>=0.141.1",
+    "httpx>=0.28.1",
+    "mcp[cli]>=2.0.0",
+    "pydantic-settings>=2.15.0",
+    "sqlalchemy>=2.0.52",
+    "uvicorn[standard]>=0.52.3",
+    "langchain",
+    "langgraph",
+    "langchain-openai",
+]
+
+[project.scripts]
+travel-agent = "travel_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.11.25,<0.12.0"]
+build-backend = "uv_build"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.16.3",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
